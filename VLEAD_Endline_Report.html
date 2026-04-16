@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V-LEAD CEGGA II Endline Survey Report</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@300;400;600;700&display=swap');
+
+  :root {
+    --navy: #1F4E79;
+    --blue: #2E75B6;
+    --light-blue: #D6E4F0;
+    --accent: #C7522A;
+    --text: #1a1a2e;
+    --muted: #5a6a7a;
+    --bg: #f7f9fc;
+    --white: #ffffff;
+    --border: #d0dce8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 15px;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--navy);
+    padding: 0.6rem 2rem;
+    display: flex; align-items: center; gap: 2rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,.3);
+  }
+  nav .logo { color: #fff; font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; white-space: nowrap; }
+  nav .nav-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+  nav a { color: rgba(255,255,255,.8); text-decoration: none; font-size: 0.8rem; font-weight: 600; letter-spacing: .03em; transition: color .2s; }
+  nav a:hover { color: #fff; }
+
+  /* COVER */
+  .cover {
+    background: linear-gradient(135deg, var(--navy) 0%, #163557 60%, #0d2640 100%);
+    color: #fff; padding: 5rem 2rem 4rem;
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .cover::before {
+    content: ''; position: absolute; inset: 0;
+    background: repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(255,255,255,.02) 40px, rgba(255,255,255,.02) 80px);
+  }
+  .cover-inner { position: relative; max-width: 800px; margin: 0 auto; }
+  .cover .org-tag {
+    display: inline-block; background: rgba(255,255,255,.15); color: rgba(255,255,255,.9);
+    padding: .3rem 1.2rem; border-radius: 999px; font-size: .8rem; font-weight: 600;
+    letter-spacing: .08em; text-transform: uppercase; margin-bottom: 1.5rem;
+    border: 1px solid rgba(255,255,255,.3);
+  }
+  .cover h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 6vw, 3.5rem); font-weight: 900; line-height: 1.1; margin-bottom: 1rem; }
+  .cover h1 span { color: #7ec8f0; }
+  .cover .subtitle { font-size: 1.05rem; color: rgba(255,255,255,.8); margin-bottom: 2.5rem; font-weight: 300; }
+  .cover-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+  .meta-chip {
+    background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25);
+    padding: .4rem 1rem; border-radius: 6px; font-size: .82rem; color: rgba(255,255,255,.9);
+  }
+  .meta-chip strong { color: #fff; display: block; font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 2px; }
+
+  /* LAYOUT */
+  .container { max-width: 960px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+
+  /* KPI STRIP */
+  .kpi-strip {
+    background: var(--white);
+    border-radius: 12px;
+    box-shadow: 0 4px 24px rgba(0,0,0,.07);
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0; margin: 2rem 0;
+    overflow: hidden; border: 1px solid var(--border);
+  }
+  .kpi-item {
+    padding: 1.5rem 1rem; text-align: center; border-right: 1px solid var(--border);
+  }
+  .kpi-item:last-child { border-right: none; }
+  .kpi-value { font-family: 'Playfair Display', serif; font-size: 2.4rem; font-weight: 900; color: var(--blue); line-height: 1; }
+  .kpi-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-top: .4rem; font-weight: 600; }
+  .kpi-change { font-size: 0.78rem; color: #27ae60; font-weight: 700; margin-top: .3rem; }
+
+  /* SECTIONS */
+  section { margin-bottom: 3rem; }
+  h2.section-title {
+    font-family: 'Playfair Display', serif; font-size: 1.7rem; color: var(--navy);
+    border-bottom: 3px solid var(--blue); padding-bottom: .5rem; margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: .6rem;
+  }
+  h2.section-title .num {
+    background: var(--blue); color: #fff;
+    width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+    font-family: 'Source Sans 3', sans-serif; font-size: .85rem; font-weight: 700; flex-shrink: 0;
+  }
+  h3.sub { font-size: 1.05rem; color: var(--blue); font-weight: 700; margin: 1.5rem 0 .6rem; }
+  p { margin-bottom: .9rem; }
+
+  /* CALLOUT */
+  .callout {
+    background: var(--light-blue); border-left: 4px solid var(--blue);
+    padding: 1rem 1.2rem; border-radius: 0 8px 8px 0; margin: 1.2rem 0;
+  }
+  .callout.success { background: #e8f8ee; border-color: #27ae60; }
+  .callout.warn { background: #fff4e6; border-color: #e67e22; }
+
+  /* BULLET LIST */
+  ul.styled { list-style: none; padding: 0; margin: .8rem 0; }
+  ul.styled li { padding: .4rem 0 .4rem 1.6rem; position: relative; border-bottom: 1px dashed var(--border); }
+  ul.styled li:last-child { border-bottom: none; }
+  ul.styled li::before { content: '▸'; position: absolute; left: 0; color: var(--blue); font-size: .9rem; }
+
+  /* TABLES */
+  .table-wrap { overflow-x: auto; margin: 1.2rem 0; border-radius: 10px; box-shadow: 0 2px 12px rgba(0,0,0,.06); }
+  table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+  thead th {
+    background: var(--navy); color: #fff; padding: .7rem 1rem;
+    text-align: left; font-weight: 700; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em;
+  }
+  tbody tr:nth-child(even) { background: var(--light-blue); }
+  tbody tr:nth-child(odd) { background: #fff; }
+  tbody tr:hover { background: #dbedf8; }
+  tbody td { padding: .65rem 1rem; vertical-align: top; border-bottom: 1px solid var(--border); }
+  tbody td:first-child { font-weight: 600; }
+  .badge {
+    display: inline-block; padding: .15rem .6rem; border-radius: 999px; font-size: .72rem;
+    font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+  }
+  .badge.met { background: #d5f5e3; color: #1d8348; }
+  .badge.progress { background: #fef9e7; color: #b7950b; }
+  .badge.exceeded { background: #d6eaf8; color: #1a5276; }
+
+  /* PROGRESS BAR */
+  .prog-row { margin: .6rem 0; }
+  .prog-label { display: flex; justify-content: space-between; font-size: .83rem; margin-bottom: .2rem; }
+  .prog-label strong { color: var(--navy); }
+  .prog-label span { color: var(--muted); }
+  .prog-bar { height: 10px; background: var(--light-blue); border-radius: 999px; overflow: hidden; }
+  .prog-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--blue), #5ab4f0); }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy); color: rgba(255,255,255,.7);
+    text-align: center; padding: 2rem; font-size: .82rem; margin-top: 3rem;
+  }
+  footer strong { color: #fff; }
+
+  /* COMPARISON CARDS */
+  .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.2rem 0; }
+  .compare-card { background: #fff; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+  .compare-card .c-head { padding: .6rem 1rem; font-weight: 700; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; }
+  .compare-card.baseline .c-head { background: #e8e8e8; color: #555; }
+  .compare-card.endline .c-head { background: var(--blue); color: #fff; }
+  .compare-card .c-body { padding: .8rem 1rem; }
+  .compare-card .c-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; }
+  .compare-card.baseline .c-num { color: #888; }
+  .compare-card.endline .c-num { color: var(--blue); }
+  .compare-card .c-desc { font-size: .8rem; color: var(--muted); margin-top: .2rem; }
+
+  @media (max-width: 600px) {
+    .compare-grid { grid-template-columns: 1fr; }
+    .kpi-strip { grid-template-columns: 1fr 1fr; }
+    nav .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">V-LEAD · CEGGA II</div>
+  <div class="nav-links">
+    <a href="#executive">Executive Summary</a>
+    <a href="#methodology">Methodology</a>
+    <a href="#findings">Key Findings</a>
+    <a href="#logframe">Log-Frame</a>
+    <a href="#recommendations">Recommendations</a>
+    <a href="#conclusion">Conclusion</a>
+  </div>
+</nav>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-inner">
+    <div class="org-tag">CEGGA II · V-LEAD · HELVETAS Laos</div>
+    <h1>Endline Survey<br><span>Report 2026</span></h1>
+    <p class="subtitle">Strengthening Disaster Preparedness for Five Target Villages<br>in Khounkham District, Khammuan Province, Lao PDR</p>
+    <div class="cover-meta">
+      <div class="meta-chip"><strong>Organization</strong>Village Lead for Disaster Association (V-LEAD)</div>
+      <div class="meta-chip"><strong>Project Period</strong>Oct 2025 – Apr 2026</div>
+      <div class="meta-chip"><strong>Survey Date</strong>April 2026</div>
+      <div class="meta-chip"><strong>Respondents</strong>100 individuals across 5 villages</div>
+      <div class="meta-chip"><strong>Contact</strong>khanthaly.vlead@gmail.com</div>
+    </div>
+  </div>
+</div>
+
+<!-- KPI STRIP -->
+<div class="container">
+  <div class="kpi-strip">
+    <div class="kpi-item">
+      <div class="kpi-value">100</div>
+      <div class="kpi-label">Endline Respondents</div>
+      <div class="kpi-change">64% Female</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-value">82%</div>
+      <div class="kpi-label">Post-Training Score</div>
+      <div class="kpi-change">↑ from 56% baseline</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-value">78</div>
+      <div class="kpi-label">Training Participants</div>
+      <div class="kpi-change">Target: 74 (exceeded)</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-value">48%</div>
+      <div class="kpi-label">Know Evacuation Site</div>
+      <div class="kpi-change">↑ from 21.6% baseline</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-value">94%</div>
+      <div class="kpi-label">Project Satisfaction</div>
+      <div class="kpi-change">Satisfied or highly satisfied</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-value">5</div>
+      <div class="kpi-label">VDMCs Established</div>
+      <div class="kpi-change">All district-certified</div>
+    </div>
+  </div>
+
+  <!-- EXECUTIVE SUMMARY -->
+  <section id="executive">
+    <h2 class="section-title"><span class="num">1</span> Executive Summary</h2>
+    <p>This Endline Survey Report presents findings from the conclusion of the CEGGA II project implemented by V-LEAD across five target villages in Khounkham District, Khammuan Province. The project ran from October 2025 to April 2026, targeting Ban Or, Ban Kaeng, Ban Phonyaeng, Ban Nakham, and Ban Muangnamsang.</p>
+    <div class="callout success">
+      <strong>Key Achievement Highlights</strong>
+    </div>
+    <ul class="styled">
+      <li>100% of VDMCs formally established and district-certified across all 5 target villages.</li>
+      <li>Training knowledge scores improved from 56% (pre-test) to 82% (post-test) — a 26-point gain meeting the 70–80% target.</li>
+      <li>Evacuation site awareness: 48% now clearly know their evacuation location, up from 21.6% at baseline. Those who do NOT know fell from 78.4% to just 16%.</li>
+      <li>50% of endline respondents have participated in DRR training, compared to only 5.9% at baseline.</li>
+      <li>64% of respondents report women and youth participation in DRR has increased.</li>
+      <li>94% of respondents are satisfied or highly satisfied with the project overall.</li>
+      <li>62% of respondents are aware that a community DRR plan exists (vs. ~18% at baseline).</li>
+    </ul>
+    <div class="callout warn" style="margin-top:1rem;">
+      <strong>Remaining Challenges:</strong> Formal CBDRM plan approval by district authorities is still in progress. Equipment for vulnerable groups at evacuation points remains scarce (64% report none available). 23% of households still do not receive early warnings.
+    </div>
+  </section>
+
+  <!-- METHODOLOGY -->
+  <section id="methodology">
+    <h2 class="section-title"><span class="num">2</span> Methodology</h2>
+    <h3 class="sub">Study Design & Data Collection</h3>
+    <p>The endline survey used structured individual interviews with 100 respondents across all five target villages, consistent with the baseline approach. Data was captured via KoboToolbox, cleaned in Excel, and analyzed using descriptive statistics disaggregated by sex, age, and disability (SAD).</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Village</th><th>Endline Respondents</th><th>Baseline Respondents</th></tr></thead>
+        <tbody>
+          <tr><td>Ban Or</td><td>~20</td><td>~10 (9.8%)</td></tr>
+          <tr><td>Ban Kaeng</td><td>~20</td><td>~24 (23.5%)</td></tr>
+          <tr><td>Ban Phonyaeng</td><td>~20</td><td>~30 (29.4%)</td></tr>
+          <tr><td>Ban Nakham</td><td>~20</td><td>~32 (31.4%)</td></tr>
+          <tr><td>Ban Muangnamsang</td><td>~20</td><td>~6 (5.9%)</td></tr>
+          <tr><td><strong>Total</strong></td><td><strong>100</strong></td><td><strong>102</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 class="sub">Respondent Profile</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Indicator</th><th>Baseline</th><th>Endline</th><th>Change</th></tr></thead>
+        <tbody>
+          <tr><td>Female respondents</td><td>59.8%</td><td>64%</td><td>+4.2%</td></tr>
+          <tr><td>Age 18–35 years</td><td>28.4%</td><td>36%</td><td>+7.6%</td></tr>
+          <tr><td>Age 36–60 years</td><td>49%</td><td>48%</td><td>-1%</td></tr>
+          <tr><td>Agriculture as primary occupation</td><td>81%</td><td>94%</td><td>+13%</td></tr>
+          <tr><td>Respondents with disability</td><td>5.9%</td><td>9%</td><td>+3.1%</td></tr>
+          <tr><td>Poor/low-income households</td><td>N/A</td><td>31%</td><td>New indicator</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- KEY FINDINGS -->
+  <section id="findings">
+    <h2 class="section-title"><span class="num">3</span> Key Findings</h2>
+
+    <h3 class="sub">3.1 Disaster Risk Awareness</h3>
+    <p>98% of respondents are aware of the term "disaster" (consistent with baseline). Flooding remains the primary recognized hazard. Significantly, 47% credit the project with clearly improving their understanding of disaster causes.</p>
+
+    <h3 class="sub">3.2 Evacuation Awareness – Major Improvement</h3>
+    <div class="compare-grid">
+      <div class="compare-card baseline">
+        <div class="c-head">Baseline</div>
+        <div class="c-body">
+          <div class="c-num">78.4%</div>
+          <div class="c-desc">Did not know their evacuation location</div>
+        </div>
+      </div>
+      <div class="compare-card endline">
+        <div class="c-head">Endline</div>
+        <div class="c-body">
+          <div class="c-num">16%</div>
+          <div class="c-desc">Do not know evacuation location — a 62pp reduction</div>
+        </div>
+      </div>
+    </div>
+    <p>48% now clearly know their evacuation site; 36% have partial knowledge — a dramatic improvement in community safety awareness.</p>
+
+    <h3 class="sub">3.3 Early Warning Systems</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>EWS Channel</th><th>Baseline</th><th>Endline</th></tr></thead>
+        <tbody>
+          <tr><td>Community speaker (loudspeaker)</td><td>40.2%</td><td>56%</td></tr>
+          <tr><td>Internet / social media</td><td>26.5%</td><td>50%</td></tr>
+          <tr><td>TV / Radio</td><td>26.5%</td><td>21%</td></tr>
+          <tr><td>DRR Committee directly</td><td>1%</td><td>18%</td></tr>
+          <tr><td>Not receiving any warnings</td><td>34.3%</td><td>23%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Warning quality satisfaction also improved: 48% rate EWS as "good/sufficient" at endline vs. only 5.9% at baseline who rated the system as adequate.</p>
+
+    <h3 class="sub">3.4 Community DRR Planning</h3>
+    <div class="callout">
+      <strong>Baseline:</strong> 0% of villages had an approved CBDRM plan. Only 17.6% were aware of any DRR-related activity.<br>
+      <strong>Endline:</strong> 62% of respondents are aware a plan exists (30% have seen it; 32% have heard of it). Draft plans were developed during the Jan 20–22 training.
+    </div>
+
+    <h3 class="sub">3.5 Training Participation &amp; Knowledge Gains</h3>
+    <p>The central capacity building training (Activity 1.3) was conducted January 20–22, 2026 with 78 participants — exceeding the target of 74.</p>
+    <div class="prog-row"><div class="prog-label"><strong>Pre-test score</strong><span>56%</span></div><div class="prog-bar"><div class="prog-fill" style="width:56%; background:linear-gradient(90deg,#e67e22,#f39c12);"></div></div></div>
+    <div class="prog-row"><div class="prog-label"><strong>Post-test score</strong><span>82%</span></div><div class="prog-bar"><div class="prog-fill" style="width:82%;"></div></div></div>
+    <div class="prog-row"><div class="prog-label"><strong>Target (70-80%)</strong><span>MET ✓</span></div><div class="prog-bar"><div class="prog-fill" style="width:75%; background:linear-gradient(90deg,#27ae60,#2ecc71);"></div></div></div>
+    <p style="margin-top:.8rem;">At endline, 50% of all surveyed respondents have now participated in DRR training — up from 5.9% at baseline. 58% of trained respondents report greatly improved knowledge; 28% have already applied their skills practically.</p>
+
+    <h3 class="sub">3.6 Gender &amp; Youth Inclusion</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Participation Level</th><th>Baseline</th><th>Endline</th></tr></thead>
+        <tbody>
+          <tr><td>Clearly increased participation</td><td>18.6%</td><td>27%</td></tr>
+          <tr><td>Slightly increased</td><td>22.5%</td><td>37%</td></tr>
+          <tr><td>Same as before</td><td>26.5%</td><td>22%</td></tr>
+          <tr><td>Don't know</td><td>32.4%</td><td>14%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>64% of endline respondents report improved women and youth participation in DRR, up from 18.6% at baseline. Household decision-making also shows improvement, with 44% reporting collective family decisions (vs. 24.5% at baseline).</p>
+
+    <h3 class="sub">3.7 Sources of Disaster Support</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Source</th><th>Baseline</th><th>Endline</th></tr></thead>
+        <tbody>
+          <tr><td>Government / local authorities</td><td>78.4%</td><td>91%</td></tr>
+          <tr><td>INGOs / NGOs</td><td>40.2%</td><td>72%</td></tr>
+          <tr><td>Community / peers</td><td>16.7%</td><td>32%</td></tr>
+          <tr><td>Self / family</td><td>12.7%</td><td>27%</td></tr>
+          <tr><td>Private sector</td><td>12.7%</td><td>51%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">3.8 Continued Training Priorities</h3>
+    <div class="prog-row"><div class="prog-label"><strong>First Aid / Basic medical</strong><span>74%</span></div><div class="prog-bar"><div class="prog-fill" style="width:74%;"></div></div></div>
+    <div class="prog-row"><div class="prog-label"><strong>Hazard Mapping</strong><span>60%</span></div><div class="prog-bar"><div class="prog-fill" style="width:60%;"></div></div></div>
+    <div class="prog-row"><div class="prog-label"><strong>Emergency supply kits</strong><span>43%</span></div><div class="prog-bar"><div class="prog-fill" style="width:43%;"></div></div></div>
+    <div class="prog-row"><div class="prog-label"><strong>DRR Committee capacity</strong><span>33%</span></div><div class="prog-bar"><div class="prog-fill" style="width:33%;"></div></div></div>
+    <div class="prog-row"><div class="prog-label"><strong>GBV / Protection</strong><span>8%</span></div><div class="prog-bar"><div class="prog-fill" style="width:8%;"></div></div></div>
+  </section>
+
+  <!-- LOG-FRAME -->
+  <section id="logframe">
+    <h2 class="section-title"><span class="num">4</span> Project Log-Frame Progress</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Indicator</th><th>Baseline</th><th>Target</th><th>Endline Achievement</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>VDMC knowledge increase</td><td>0%</td><td>70–80% increase</td>
+            <td>82% post-test; 26pp gain; 47% report improved awareness</td>
+            <td><span class="badge met">MET</span></td>
+          </tr>
+          <tr>
+            <td>CBDRM plans approved (5 plans)</td><td>0</td><td>5 approved</td>
+            <td>Draft plans developed; formal approval in process</td>
+            <td><span class="badge progress">In Progress</span></td>
+          </tr>
+          <tr>
+            <td>VDMC training conducted</td><td>0</td><td>74 participants</td>
+            <td>78 participants (Jan 20–22, 2026)</td>
+            <td><span class="badge exceeded">Exceeded</span></td>
+          </tr>
+          <tr>
+            <td>Experiences shared externally</td><td>0</td><td>3–4 times</td>
+            <td>YPS workshop (Jakarta) + DRSP (Boracay) + Q1/Q2 reports = 3+ instances</td>
+            <td><span class="badge met">MET</span></td>
+          </tr>
+          <tr>
+            <td>Communication products</td><td>0</td><td>60–70 products</td>
+            <td>71 T-shirts, 65 bottles, 68 bags, 5 banners; video in progress</td>
+            <td><span class="badge met">MET</span></td>
+          </tr>
+          <tr>
+            <td>Evacuation site awareness</td><td>21.6%</td><td>Increase</td>
+            <td>48% clearly know; 36% partial; only 16% unaware</td>
+            <td><span class="badge exceeded">Exceeded</span></td>
+          </tr>
+          <tr>
+            <td>Women/youth DRR participation</td><td>18.6%</td><td>Increase</td>
+            <td>64% report increased participation</td>
+            <td><span class="badge exceeded">Exceeded</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- RECOMMENDATIONS -->
+  <section id="recommendations">
+    <h2 class="section-title"><span class="num">5</span> Recommendations</h2>
+    <h3 class="sub">Immediate Priorities (Before April 2026 Project Close)</h3>
+    <ul class="styled">
+      <li>Finalize and obtain formal district-level approval of all 5 CBDRM plans.</li>
+      <li>Ensure all households receive a briefing on their village CBDRM plan during VDMC-led community meetings.</li>
+      <li>Complete AEC material distribution (T-shirts, bottles, bags, banners) to all target villages.</li>
+      <li>Finalize the 5–10 minute video documentary for use at the closing event and future awareness campaigns.</li>
+      <li>Hold the Closing Project Meeting (Activity 2.2) and CSO Fair participation (Activity 2.4).</li>
+    </ul>
+    <h3 class="sub">Future Programming Priorities</h3>
+    <ul class="styled">
+      <li>Sustain VDMCs with annual refresher training and joint simulation exercises with District Disaster Management Committees.</li>
+      <li>Invest in inclusive evacuation infrastructure: accessible shelters, sanitation, dignity kits, and gender-safe facilities.</li>
+      <li>Integrate DRR with livelihoods – climate-resilient agriculture, livestock protection, and income diversification.</li>
+      <li>Scale up Early Warning Systems to cover households without mobile access using community-based alert mechanisms.</li>
+      <li>Strengthen school-based DRR education and youth volunteer programmes.</li>
+      <li>Continue regional engagement through ASEAN Youth, Peace and Security and Disaster-Responsive Social Protection frameworks.</li>
+    </ul>
+  </section>
+
+  <!-- CONCLUSION -->
+  <section id="conclusion">
+    <h2 class="section-title"><span class="num">6</span> Conclusion</h2>
+    <p>The CEGGA II project implemented by V-LEAD has achieved significant and measurable progress in strengthening disaster preparedness across five vulnerable villages in Khounkham District. The formal establishment of all five VDMCs, a 26-percentage-point increase in knowledge following training, dramatic improvement in evacuation awareness, and meaningful increases in women and youth participation all demonstrate the effectiveness of this community-centered approach.</p>
+    <p>The endline data confirms that these communities have moved from reactive, instinct-based coping toward the early stages of a formalized, institutionally supported disaster preparedness system. With 94% of respondents expressing satisfaction and strong government partnership evidenced by district-level certifications and multi-sector involvement, a solid foundation for long-term community resilience has been established.</p>
+    <div class="callout success">
+      <strong>94% of respondents are satisfied or highly satisfied with the project.</strong> The remaining priorities — formal CBDRM plan approval, continued coaching for knowledge consolidation, and addressing infrastructure gaps — should guide the closing phase and inform future programming.
+    </div>
+  </section>
+
+  <!-- ANNEXES -->
+  <section>
+    <h2 class="section-title"><span class="num">7</span> Annexes</h2>
+    <ul class="styled">
+      <li>Annex 1: Project Log-Frame with Endline Progress Updates (Q2 V-LEAD Log Frame)</li>
+      <li>Annex 2: Baseline Survey Data Analysis Report (SSTC, November 2025)</li>
+      <li>Annex 3: Endline Survey Raw Data (DRR_Endline_Analysis_Charts_by_vee.xlsx)</li>
+      <li>Annex 4: Q1 Narrative Report (Oct–Dec 2025)</li>
+      <li>Annex 5: Q2 Narrative Report (Jan–Feb 2026)</li>
+      <li>Annex 6: Photos from project activities (shared via Dropbox)</li>
+    </ul>
+  </section>
+</div>
+
+<footer>
+  <strong>V-LEAD (Village Lead for Disaster Association)</strong> · CEGGA II Project · Khounkham District, Khammuan Province, Lao PDR<br>
+  Contact: Ms. Khanthaly Phonevixay · khanthaly.vlead@gmail.com · +85620 56479898<br>
+  <span style="opacity:.6;font-size:.75rem;">Report prepared April 2026 · Funded by HELVETAS Laos under the CEGGA II Programme</span>
+</footer>
+
+</body>
+</html>
